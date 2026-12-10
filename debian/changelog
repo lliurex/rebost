@@ -1,3 +1,9 @@
+rebost (3.4.1) jammy; urgency=medium
+
+  * Fix #1939
+
+ -- Juanma1980 <juanma1980@gmail.com>  Thu, 10 Dec 2026 07:31:49 +0100
+
 rebost (3.4.0+0lliurex) jammy; urgency=medium
 
   * code splitted in several libs

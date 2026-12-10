@@ -72,10 +72,14 @@ class engine:
 		app.add_pkgname(pkgname)
 		name=self.core.appstream.markup_import(pkg.get_title().strip(),self.core.appstream.MarkupConvertFormat.SIMPLE).replace("<p>","",).replace("</p>","")
 		app.set_name("C",name)
-		desc=self.core.appstream.markup_import(pkg.get_description().strip(),self.core.appstream.MarkupConvertFormat.SIMPLE)
-		app.set_description("C",desc)
 		summary=self.core.appstream.markup_import(pkg.get_summary().strip(),self.core.appstream.MarkupConvertFormat.SIMPLE).replace("<p>","",).replace("</p>","")
+		if summary==None:
+			summary=name
 		app.set_comment("C",summary)
+		desc=self.core.appstream.markup_import(pkg.get_description().strip(),self.core.appstream.MarkupConvertFormat.SIMPLE)
+		if desc==None:
+			desc=summary
+		app.set_description("C",desc)
 		icn=pkg.get_icon()
 		if icn!=None:
 			appicon=self.core.appstream.Icon()

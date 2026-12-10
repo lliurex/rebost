@@ -279,7 +279,10 @@ class fetcher:
 		store=appstream.Metadata()
 		store.set_origin("appimage")
 		store.set_update_existing(False)
-		store.set_format_version(appstream.FormatVersion.V1_0)
+		try:
+			store.set_format_version(appstream.FormatVersion.V1_0)
+		except:
+			store.set_format_version(appstream.FormatVersion.V0_10)
 		self.mapping["nodisplay"]=mapping.get("nodisplay",[])
 		self.mapping["aliases"]=mapping.get("aliases",{})
 		self.cids=[]

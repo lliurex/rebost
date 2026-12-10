@@ -157,7 +157,10 @@ def _beginProcess():
 release=""
 store=appstream.Metadata()
 store.set_update_existing(True)
-store.set_format_version(appstream.FormatVersion.V1_0)
+try:
+	store.set_format_version(appstream.FormatVersion.V1_0)
+except:
+	store.set_format_version(appstream.FormatVersion.V0_10)
 config=_readConfig()
 supportedFormats,plugins=_loadPlugins(store)
 _processArgs()

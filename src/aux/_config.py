@@ -6,6 +6,7 @@ class _rebostConfig:
 	def __init__(self,*args):
 		self.dbg=False
 		self.config={}
+		self.tmpConfig={}
 	#def __init__
 
 	def readConfig(self,update=False):
@@ -19,6 +20,7 @@ class _rebostConfig:
 				self.config=json.loads(fcontent)
 		self.config["cache"]="/var/cache/rebost"
 		self.config["data"]="/usr/share/rebost-data"
+		self.config.update(self.tmpConfig)
 		return(self.config)
 	#def readConfig(self):
 
@@ -34,4 +36,14 @@ class _rebostConfig:
 					verifiedOrigins.append(idx)
 		return(verifiedOrigins)
 	#def _getVerifiedOrigins
+
+	def setConfigValue(self,key,value):
+		if value!=None:
+			self.tmpConfig[key]=value
+			self.config.update(self.tmpConfig)
+		else:
+			self.tmpConfig.pop(key)
+			self.config.pop(key)
+		return(self.config)
+	#def setConfigValue
 

@@ -58,10 +58,11 @@ class Rebost():
 	#def toggleLock
 
 	def _toggleLock(self):
-		st=self.core.config.get("onlyVerified",True)
-		self.core.config["onlyVerified"]=not(st)
+		config=self.core.config.readConfig()
+		st=config.get("onlyVerified",True)
+		self.core.config.setConfigValue("onlyVerified",not(st))
 		self.core.loadToggle()
-		return(self.core.config)
+		return(self.core.config.readConfig())
 	#def _toggleLock
 
 	def toggleLock(self):
@@ -307,7 +308,6 @@ class Rebost():
 			app=apps[0]
 			if app!=None:
 				originId=app.get_id()
-				print("Id: {}".format(originId))
 				mergeApp=self.core._preMergeApp(app)
 				tmpid=mergeApp.get_id()
 				oldApp=self.core.stores["main"].get_app_by_id(tmpid)
